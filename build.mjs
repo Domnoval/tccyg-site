@@ -21,8 +21,12 @@ const ORIGIN = 'https://tccyg.com';
 const GTM = 'GTM-T9L7DRPP';
 const GA4 = 'G-69KXJ3DNHB';
 const HERO_IMG = 'assets/photo-9706-lit-hero.jpg';
+// Preview deployments send the quote form to a test endpoint, never to Kurt's inbox,
+// and load no analytics, so tests never count as visits or Ads conversions.
+const PREVIEW = process.env.VERCEL_ENV === 'preview';
 
 const c = JSON.parse(await readFile(path.join(ROOT, 'content/content.json'), 'utf8'));
+const FORM_ACTION = PREVIEW ? '/api/form-test' : `https://formspree.io/f/${encodeURIComponent(c.contact.formspreeId)}`;
 
 // ── helpers ───────────────────────────────────────────────────────────────
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -84,11 +88,11 @@ function head({ title, desc, route, noindex = false, ld = '' }) {
   return `<!doctype html>
 <html lang="en">
 <head>
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');</script>
+${PREVIEW ? '' : `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM}');</script>`}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4}');</script>
+${PREVIEW ? '' : `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4}"></script>`}
+${PREVIEW ? '' : `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4}');</script>`}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="canonical" href="${url}">`}
@@ -109,7 +113,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="can
 <meta name="twitter:card" content="summary_large_image">
 ${ld}</head>
 <body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+${PREVIEW ? '' : `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`}
 <a class="skip" href="#main">Skip to content</a>
 `;
 }
@@ -446,7 +450,7 @@ function pageStart() {
 <h1 class="display d-xl">Start your<br>project.</h1>
 <p class="lede">Only your name and phone number are required. Kurt reads every request himself and replies within 24 hours.</p>
 </div>
-<form class="form" id="quote-form" action="https://formspree.io/f/${esc(c.contact.formspreeId)}" method="post" enctype="multipart/form-data" data-thanks="${ROUTES.thanks}" data-phone="${esc(c.contact.errorPhone || phone)}">
+<form class="form" id="quote-form" action="${FORM_ACTION}" method="post" enctype="multipart/form-data" data-thanks="${ROUTES.thanks}" data-phone="${esc(c.contact.errorPhone || phone)}">
 <div class="form-row">
 <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
 <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
