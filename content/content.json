@@ -23,7 +23,7 @@
         },
         {
           "k": "Material",
-          "v": "Fiber-reinforced cement"
+          "v": "Fiber-reinforced concrete"
         },
         {
           "k": "Lettering",
@@ -68,7 +68,7 @@
       "name": "Minneapolis Grand Urn",
       "price": "$140",
       "tagline": "Flagship planter — tall, commanding, built for entryways.",
-      "desc": "Make a statement before anyone even reaches your front door. The Minneapolis Grand Urn is our flagship planter — a tall, commanding piece handcrafted from cement that anchors entryways, driveways, and garden beds with timeless elegance. Built to handle the toughest Midwestern winters and the heat of a Southern summer, this urn is as durable as it is beautiful. Whether you fill it with seasonal blooms, ornamental grasses, or year-round evergreens, the Grand Urn turns any yard into a destination.",
+      "desc": "Make a statement before anyone even reaches your front door. The Minneapolis Grand Urn is our flagship planter — a tall, commanding piece handcrafted from concrete that anchors entryways, driveways, and garden beds with timeless elegance. Built to handle the toughest Midwestern winters and the heat of a Minnesota summer, this urn is as durable as it is beautiful. Whether you fill it with seasonal blooms, ornamental grasses, or year-round evergreens, the Grand Urn turns any yard into a destination.",
       "category": "Planter Urn",
       "img": "assets/plates/grand-urn.jpg",
       "imgStaged": "assets/cms/1779423037946-0mols2.jpg",
@@ -99,7 +99,7 @@
         },
         {
           "k": "Material",
-          "v": "Handcrafted cement"
+          "v": "Handcrafted concrete"
         }
       ],
       "sizes": [],
@@ -143,7 +143,7 @@
         },
         {
           "k": "Material",
-          "v": "Handcrafted cement"
+          "v": "Handcrafted concrete"
         }
       ],
       "sizes": [],
@@ -196,7 +196,7 @@
       "name": "The Heritage",
       "price": "$120",
       "tagline": "Built to last a lifetime",
-      "desc": "Some things are built to last a season. The Heritage Urn is built to last a lifetime.\nHandcrafted in Minneapolis from premium Portland cement, the Heritage is a mid-size classic urn that brings old-world character to any outdoor space. Its timeless silhouette draws from traditional European garden design — the kind of craftsmanship that once took generations to master and is rarely seen in today’s mass-produced market.\nSolid, substantial, and beautifully proportioned, the Heritage looks equally at home flanking a front entry, anchoring a patio corner, or standing as a quiet centerpiece in a garden bed. Plant it full with seasonal color or let it stand on its own — either way, it commands attention without demanding it.\nEvery Heritage Urn is cast by hand, one at a time, right here in the Twin Cities. No two are exactly alike. That’s not a flaw — that’s the point.\nFeatures\nHandcrafted from premium Portland cement\nMid-size classic proportions — versatile placement\nTimeless old-world design aesthetic\nBuilt for year-round outdoor durability\nMade in Minneapolis, Minnesota",
+      "desc": "Some things are built to last a season. The Heritage Urn is built to last a lifetime.\nHandcrafted in Minneapolis from concrete made with premium Portland cement, the Heritage is a mid-size classic urn that brings old-world character to any outdoor space. Its timeless silhouette draws from traditional European garden design — the kind of craftsmanship that once took generations to master and is rarely seen in today’s mass-produced market.\nSolid, substantial, and beautifully proportioned, the Heritage looks equally at home flanking a front entry, anchoring a patio corner, or standing as a quiet centerpiece in a garden bed. Plant it full with seasonal color or let it stand on its own — either way, it commands attention without demanding it.\nEvery Heritage Urn is cast by hand, one at a time, right here in the Twin Cities. No two are exactly alike. That’s not a flaw — that’s the point.\nFeatures\nHandcrafted from Portland cement concrete\nMid-size classic proportions — versatile placement\nTimeless old-world design aesthetic\nBuilt for year-round outdoor durability\nMade in Minneapolis, Minnesota",
       "category": "Planter Urn",
       "img": "assets/plates/vbpr5uv.jpg",
       "imgStaged": "assets/cms/1779422855596-yqxv0d.jpg",
@@ -238,7 +238,7 @@
         },
         {
           "k": "Material",
-          "v": "Cast cement"
+          "v": "Cast concrete"
         },
         {
           "k": "Use",
@@ -282,7 +282,7 @@
         },
         {
           "k": "Material",
-          "v": "Handcrafted cement"
+          "v": "Handcrafted concrete"
         },
         {
           "k": "Use",
@@ -326,7 +326,7 @@
         },
         {
           "k": "Material",
-          "v": "Handcrafted cement"
+          "v": "Handcrafted concrete"
         },
         {
           "k": "Use",
@@ -343,7 +343,7 @@
       "name": "The Imperial Foo Dog",
       "price": "$80",
       "tagline": "A timeless guardian — traditionally displayed in pairs.",
-      "desc": "A symbol of protection, power, and prestige. Rooted in centuries of Asian architectural tradition, our hand-poured cement Foo Dog brings that same sense of strength and ceremony to your front door, driveway, or garden. Each piece is poured individually.",
+      "desc": "A symbol of protection, power, and prestige. Rooted in centuries of Asian architectural tradition, our hand-poured concrete Foo Dog brings that same sense of strength and ceremony to your front door, driveway, or garden. Each piece is poured individually.",
       "category": "Yard Statue",
       "img": "assets/plates/foo-dog.jpg",
       "imgStaged": "assets/photo-foodog-staged.png",
@@ -366,7 +366,7 @@
         },
         {
           "k": "Material",
-          "v": "Hand-poured cement"
+          "v": "Hand-poured concrete"
         },
         {
           "k": "Use",
@@ -406,7 +406,7 @@
         },
         {
           "k": "Material",
-          "v": "Handcrafted cement"
+          "v": "Handcrafted concrete"
         },
         {
           "k": "Use",
@@ -446,7 +446,7 @@
         },
         {
           "k": "Material",
-          "v": "Handcrafted cement"
+          "v": "Handcrafted concrete"
         },
         {
           "k": "Use",
@@ -462,7 +462,7 @@
     {
       "name": "The Regency Medallion Planter",
       "price": "$100",
-      "tagline": "Handcast Cement • Antique Bronze Finish",
+      "tagline": "Fluted rim and medallion panels in an antique bronze finish.",
       "desc": "Inspired by the grandeur of Regency-era estate gardens, the Regency Medallion Urn is a striking centerpiece that commands attention from the moment it’s placed. Hand-cast in durable cement and finished in a rich Antique Bronze, this urn features an elegant fluted rim, decorative medallion panels around the bowl, and a beautifully ribbed pedestal base — all hallmarks of timeless classical design.\nAt 17 inches tall and 17 inches wide, this urn strikes the perfect balance between bold presence and versatile placement. Set it solo on a front stoop, pair two flanking a driveway entrance, or use it as a garden focal point — the Regency Medallion Urn elevates any outdoor space with old-world sophistication.\nBuilt to last through Minnesota winters and summer sun alike, this piece is as enduring as it is beautiful.\n\n\nAvailability\tLocal pickup (Minneapolis) or nationwide shipping\n\nPerfect For\n•\tFront stoops and entryways\n•\tFlanking driveways and walkways in pairs\n•\tGarden focal points and patio accents\n•\tLandscaping and contractor installations\n\nTwin City Concrete Yard and Garden • Minneapolis, MN • Ships Nationwide",
       "category": "Planter Urn",
       "img": "assets/plates/jghezdo.jpg",
@@ -506,7 +506,7 @@
         "tag": "Lit Stone",
         "loc": "Plymouth, MN",
         "img": "assets/cms/1778832134909-awph5w.jpg",
-        "desc": "Granite boulder with raised black lettering and warm amber LED backwash. The numerals lift off the stone and the light spills out from behind — visible from the curb at every hour after sunset.",
+        "desc": "Cast concrete stone with raised black lettering and warm amber LED backwash. The numerals lift off the stone and the light spills out from behind — visible from the curb at every hour after sunset.",
         "big": true,
         "placeholder": false,
         "comingSoon": false,
@@ -606,7 +606,7 @@
       },
       {
         "num": "100%",
-        "lbl": "Hand-Cast Cement"
+        "lbl": "Hand-Cast Concrete"
       }
     ],
     "beamSize": 450,
@@ -648,11 +648,11 @@
       {
         "n": "04",
         "t": "Install & Wire",
-        "d": "We dig, level, set, and wire to a low-voltage transformer. Photocell included. Landscape restored."
+        "d": "Kurt digs, levels, sets and wires it to a low-voltage transformer. Photocell included. Landscape restored."
       }
     ],
     "noteLabel": "Booking",
-    "noteBody": "50% down to reserve your spot in the queue. Balance due on install day. We accept check, card, and bank transfer."
+    "noteBody": "50% down to reserve your spot in the queue. Balance due on install day. Kurt accepts check, card, and bank transfer."
   },
   "contact": {
     "eyebrow": "Commission",
@@ -662,7 +662,7 @@
     "phoneHref": "tel:6124708332",
     "hours": "Open daily 9–5",
     "asideTitle": "The Shop",
-    "asideBody": "We serve the seven-county Twin Cities metro: Minneapolis, St. Paul, Plymouth, Maple Grove, Eden Prairie, Woodbury, and everywhere in between.",
+    "asideBody": "Kurt serves the seven-county Twin Cities metro: Minneapolis, St. Paul, Plymouth, Maple Grove, Eden Prairie, Woodbury, and everywhere in between.",
     "seasonLabel": "Season",
     "seasonValue": "Booking 2026 · 4 slots left",
     "formspreeId": "xvzdlyrp",

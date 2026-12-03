@@ -17,7 +17,7 @@ import sharp from 'sharp';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(ROOT, 'dist');
-const ORIGIN = 'https://twincityconcreteyardandgarden.com';
+const ORIGIN = 'https://tccyg.com';
 const GTM = 'GTM-T9L7DRPP';
 const GA4 = 'G-69KXJ3DNHB';
 const HERO_IMG = 'assets/photo-9706-lit-hero.jpg';
@@ -117,12 +117,13 @@ ${ld}</head>
 function header(current) {
   const link = (key, label) => `<a href="${ROUTES[key]}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<header class="site-header night">
-<a class="brand" href="/">${esc(brandTop)} <span>/</span> ${esc(brandBot)}</a>
+<a class="brand" href="/"><span class="b-top">${esc(brandTop)}</span> <span class="slash">/</span> <span class="b-bot">${esc(brandBot)}</span></a>
 <nav class="site-nav" aria-label="Main">
 ${link('lit', 'Lit Stones')}
-${link('catalog', 'Planters &amp; Statuary')}
+${link('catalog', 'Planters<span class="nav-long"> &amp; Statuary</span>')}
 ${link('about', 'Process')}
 <a class="tel" href="${tel}">${esc(phone)}</a>
+${link('start', 'Free quote').replace('<a ', '<a class="btn-quote" ')}
 </nav>
 </header>
 `;
@@ -205,9 +206,11 @@ ${img(HERO_IMG, 'A concrete address stone with its house number glowing amber fr
 </div>
 <div class="sun">
 <label for="sun">Drag the sun down</label>
+<div class="sun-track">
 <span>Noon</span>
 <input id="sun" type="range" min="0" max="100" value="82">
 <span>Midnight</span>
+</div>
 </div>
 </div>
 </section>
@@ -343,6 +346,8 @@ ${faqs.map(([q, a], i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(q)}<
 
 function pageCatalog() {
   const label = { 'Planter Urn': 'Planters & Urns', 'Yard Statue': 'Statuary' };
+  // The card tag names what the piece is, not the filter it sits under.
+  const tagOf = (p) => (/\burn\b/i.test(p.name) ? 'Urn' : /planter/i.test(p.name) ? 'Planter' : /lantern/i.test(p.name) ? 'Lantern' : label[p.category] || p.category);
   const cats = [...new Set(pieces.map((p) => p.category))];
   return head({
     title: `Concrete Planters, Urns & Garden Statuary | ${siteName}`,
@@ -366,7 +371,7 @@ ${pieces.map((p) => {
     const more = clean(p.desc) || specs.length;
     return `<article class="piece" data-cat="${esc(p.category)}" id="${esc(p.id)}">
 ${p.photo ? img(p.photo, `${p.name}, hand-cast concrete`, { sizes: '(min-width: 1100px) 400px, (min-width: 700px) 50vw, 100vw' }) : '<div class="nophoto">Photo coming soon</div>'}
-<div class="piece-head"><div><div class="eyebrow">${esc(p.category)}</div><h2>${esc(p.name)}</h2></div><div class="piece-price">${esc(p.price)}</div></div>
+<div class="piece-head"><div><div class="eyebrow">${esc(tagOf(p))}</div><h2>${esc(p.name)}</h2></div><div class="piece-price">${esc(p.price)}</div></div>
 <p>${esc(sentence(p.tagline))}</p>
 ${more ? `<details><summary>Details and dimensions</summary>${clean(p.desc) ? `<p>${esc(clean(p.desc))}</p>` : ''}${specs.length ? `<table class="specs">${specs.map((s) => `<tr><th scope="row">${esc(s.k.trim())}</th><td>${esc(s.v)}</td></tr>`).join('')}</table>` : ''}</details>` : ''}
 <a class="textlink" style="font-size:16px;padding:10px 0" href="${ROUTES.start}?about=${encodeURIComponent(p.name)}&amp;kind=${encodeURIComponent(p.category === 'Yard Statue' ? 'Statuary' : 'Concrete Planters')}">Ask about this piece</a>
@@ -452,7 +457,7 @@ function pageStart() {
 <div class="field"><label for="f-address">Address or city <small>(optional)</small></label><input id="f-address" name="address" type="text" autocomplete="street-address"></div>
 </div>
 <div class="field"><label for="f-stone">Message on the stone <small>(optional)</small></label><input id="f-stone" name="stoneMessage" type="text" aria-describedby="f-stone-help"><div class="help" id="f-stone-help">Name, address or a short phrase. The exact wording gets confirmed before casting.</div></div>
-<div class="field"><label for="f-message">Tell us about the spot <small>(optional)</small></label><textarea id="f-message" name="message" rows="4"></textarea></div>
+<div class="field"><label for="f-message">Tell Kurt about the spot <small>(optional)</small></label><textarea id="f-message" name="message" rows="4"></textarea></div>
 <div class="field drop"><label for="f-photo">Photo of the spot <small>(optional)</small></label><input id="f-photo" name="photo" type="file" accept="image/*" aria-describedby="f-photo-help"><div class="help" id="f-photo-help">A picture of your front yard saves a lot of back and forth. JPG, PNG or HEIC, up to 8MB.</div></div>
 <div class="cta-row"><button class="btn btn-ink btn-lg" type="submit">Send request</button><div class="form-status" id="form-status" role="status" aria-live="polite"></div></div>
 </form>
@@ -507,6 +512,29 @@ function pageThanks() {
 ` + footer();
 }
 
+function pageNotFound() {
+  return head({
+    title: `Page Not Found | ${siteName}`,
+    desc: 'That page is not on the site. Find lit address stones, planters and statuary, or call Kurt.',
+    route: '/404', noindex: true,
+  }) + header('') + `<main id="main">
+<section class="wrap nf">
+<div class="eyebrow">Page not found</div>
+<h1 class="display d-xl">Nothing cast<br>at this address.</h1>
+<p class="lede">The page you followed is not on the site. It may have moved when the site was rebuilt. Everything Kurt makes is one tap away.</p>
+<ul>
+<li><a href="/">Home</a></li>
+<li><a href="${ROUTES.lit}">Lit Stones</a></li>
+<li><a href="${ROUTES.catalog}">Planters &amp; Statuary</a></li>
+<li><a href="${ROUTES.about}">About &amp; Process</a></li>
+<li><a href="${ROUTES.start}">Start Your Project</a></li>
+</ul>
+<div class="cta-row"><a class="btn btn-ink" href="${ROUTES.start}">Get a free quote</a><a class="textlink" href="${tel}">or call ${esc(phone)} · ${esc(hours)}</a></div>
+</section>
+</main>
+` + footer();
+}
+
 // ── build ─────────────────────────────────────────────────────────────────
 const STAMP = Date.now().toString(36);
 await rm(OUT, { recursive: true, force: true });
@@ -524,6 +552,7 @@ for (const p of pieces) {
 const pages = {
   'index.html': pageHome(), 'lit-stones.html': pageLit(), 'planters-statuary.html': pageCatalog(),
   'about.html': pageAbout(), 'start.html': pageStart(), 'thank-you.html': pageThanks(),
+  '404.html': pageNotFound(),
 };
 for (const [name, html] of Object.entries(pages)) await writeFile(path.join(OUT, name), html);
 
@@ -544,4 +573,4 @@ await writeFile(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow
 
 let bytes = 0;
 for (const m of images.values()) if (m) for (const o of m.out) bytes += (await stat(path.join(OUT, o.url))).size;
-console.log(`Built ${Object.keys(pages).length} pages, ${[...images.values()].filter(Boolean).length} photos (${Math.round(bytes / 1024)} KB) into dist/`);
+console.log(`Built ${Object.keys(pages).length} pages (with 404), ${[...images.values()].filter(Boolean).length} photos (${Math.round(bytes / 1024)} KB) into dist/`);

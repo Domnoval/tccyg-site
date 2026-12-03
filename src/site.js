@@ -81,6 +81,16 @@
       if (note && !note.value) note.value = 'Asking about: ' + about.slice(0, 80);
     }
 
+    // The stone message only applies to stones, so hide it for planters and statuary.
+    var typeSel = form.querySelector('[name="type"]');
+    var stoneField = form.querySelector('[name="stoneMessage"]');
+    stoneField = stoneField && stoneField.closest('.field');
+    var noStone = ['Concrete Planters', 'Statuary'];
+    function syncStone() {
+      if (stoneField && typeSel) stoneField.hidden = noStone.indexOf(typeSel.value) !== -1;
+    }
+    if (typeSel) { typeSel.addEventListener('change', syncStone); syncStone(); }
+
     var status = document.getElementById('form-status');
     var submitBtn = form.querySelector('[type="submit"]');
     var file = form.querySelector('[name="photo"]');
@@ -105,7 +115,7 @@
         phone: val('phone'),
         address: val('address') || '—',
         type: val('type'),
-        'Stone Message': val('stoneMessage') || '—',
+        'Stone Message': (stoneField && stoneField.hidden ? '' : val('stoneMessage')) || '—',
         message: val('message') || '—'
       };
       // Formspree checks anything named "email", so only send it when given.
