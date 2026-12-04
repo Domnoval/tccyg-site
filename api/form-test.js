@@ -21,7 +21,8 @@ export default {
       for (const [k, v] of fd.entries()) fields[k] = typeof v === 'string' ? v : `[file ${v.type} ${v.size} bytes]`;
     }
     // Field names and sizes only, so a stray real visitor's details never land in the logs.
-    const shape = Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, String(v).startsWith('[file') ? v : `${String(v).length} chars`]));
+    const isBlob = (v) => /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\//.test(String(v));
+    const shape = Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, String(v).startsWith('[file') ? v : isBlob(v) ? 'photo link' : `${String(v).length} chars`]));
     console.log('form-test received', JSON.stringify({ via: type.split(';')[0], shape }));
     return new Response(JSON.stringify({ ok: true, next: '/thank-you' }), { status: 200, headers });
   },

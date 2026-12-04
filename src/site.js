@@ -133,19 +133,60 @@
           if (!res.ok) throw new Error('rejected');
         });
       }
+      // Shrink the photo in the browser so it uploads fast and fits the
+      // upload limit. Returns null if this browser cannot read the image.
+      function shrink(file) {
+        return new Promise(function (resolve) {
+          var url = URL.createObjectURL(file);
+          var im = new Image();
+          im.onload = function () {
+            var max = 1800;
+            var scale = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
+            var cv = document.createElement('canvas');
+            cv.width = Math.round(im.naturalWidth * scale);
+            cv.height = Math.round(im.naturalHeight * scale);
+            cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+            URL.revokeObjectURL(url);
+            if (!cv.toBlob) return resolve(null);
+            cv.toBlob(function (b) { resolve(b); }, 'image/jpeg', 0.82);
+          };
+          im.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
+          im.src = url;
+        });
+      }
+      function uploadPhoto(file) {
+        return shrink(file).then(function (small) {
+          var body = small || file;
+          if (body.size > 4 * 1024 * 1024) throw new Error('too big');
+          return fetch(form.getAttribute('data-photo-endpoint'), {
+            method: 'POST',
+            headers: { 'Content-Type': small ? 'image/jpeg' : (file.type || 'image/jpeg') },
+            body: body
+          });
+        }).then(function (res) {
+          if (!res.ok) throw new Error('photo rejected');
+          return res.json();
+        }).then(function (j) {
+          if (!j || !j.url) throw new Error('no url');
+          return j.url;
+        });
+      }
       var photoDropped = false;
       var attempt;
       if (f) {
-        var fd = new FormData();
-        Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
-        fd.append('Site Photo', f, f.name);
-        // If the form service refuses the photo, send the request without it,
-        // so the lead still reaches Kurt and the visitor is asked to text the photo.
-        attempt = send({ method: 'POST', headers: { Accept: 'application/json' }, body: fd }).catch(function () {
+        // The form service does not take attachments on Kurt's plan, so the
+        // photo is stored on the site and the lead carries a link to it.
+        // If that fails, the request still goes through without the photo.
+        attempt = uploadPhoto(f).then(function (link) {
+          var withLink = {};
+          Object.keys(data).forEach(function (k) { withLink[k] = data[k]; });
+          withLink['Site Photo'] = link;
+          return send(asJson(withLink));
+        }, function () {
           photoDropped = true;
           var plain = {};
           Object.keys(data).forEach(function (k) { plain[k] = data[k]; });
-          plain['Site Photo'] = 'The customer tried to attach a photo (' + f.name + '), but it could not be uploaded. Ask them to text it.';
+          plain['Site Photo'] = 'The customer tried to attach a photo (' + f.name + '), but it could not be uploaded. Ask them to send it.';
           return send(asJson(plain));
         });
       } else {
