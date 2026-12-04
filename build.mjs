@@ -497,6 +497,7 @@ function pageThanks() {
 <div class="eyebrow sage">Request received</div>
 <h1 class="display d-xxl">Thank you.<br><span class="lit">Kurt has it.</span></h1>
 <p class="lede">Your request went straight to the shop. Nothing is charged and nothing is booked yet. If you did not attach a photo of the spot, have one handy for when he calls.</p>
+<p class="lede photo-missing" data-photo-missing hidden><strong>Your photo did not come through.</strong> Kurt has the rest of your request. Have the photo handy when he calls, and he will tell you the easiest way to send it.</p>
 </section>
 <section class="wrap" style="padding-bottom:72px">
 <ol class="steps">

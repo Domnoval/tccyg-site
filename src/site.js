@@ -67,6 +67,10 @@
     });
   }
 
+  // ── Thank you: say so if the photo did not come through ─────────────────
+  var photoNote = document.querySelector('[data-photo-missing]');
+  if (photoNote && /[?&]photo=missing\b/.test(location.search)) photoNote.hidden = false;
+
   // ── Start: prefill what they asked about, then send the request ─────────
   var form = document.getElementById('quote-form');
   if (form) {
@@ -121,25 +125,41 @@
       // Formspree checks anything named "email", so only send it when given.
       if (val('email')) data.email = val('email');
       var f = file && file.files && file.files[0];
-      var opts;
+      function asJson(body) {
+        return { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+      }
+      function send(opts) {
+        return fetch(form.action, opts).then(function (res) {
+          if (!res.ok) throw new Error('rejected');
+        });
+      }
+      var photoDropped = false;
+      var attempt;
       if (f) {
         var fd = new FormData();
         Object.keys(data).forEach(function (k) { fd.append(k, data[k]); });
         fd.append('Site Photo', f, f.name);
-        opts = { method: 'POST', headers: { Accept: 'application/json' }, body: fd };
+        // If the form service refuses the photo, send the request without it,
+        // so the lead still reaches Kurt and the visitor is asked to text the photo.
+        attempt = send({ method: 'POST', headers: { Accept: 'application/json' }, body: fd }).catch(function () {
+          photoDropped = true;
+          var plain = {};
+          Object.keys(data).forEach(function (k) { plain[k] = data[k]; });
+          plain['Site Photo'] = 'The customer tried to attach a photo (' + f.name + '), but it could not be uploaded. Ask them to text it.';
+          return send(asJson(plain));
+        });
       } else {
-        opts = { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(data) };
+        attempt = send(asJson(data));
       }
       submitBtn.disabled = true;
       say('Sending…', false);
-      fetch(form.action, opts).then(function (res) {
-        if (!res.ok) throw new Error('rejected');
+      attempt.then(function () {
         // Signal accepted inquiries only. Never include customer-entered text.
         try {
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: 'quote_request_success', form_id: 'quote_request', product_type: data.type });
         } catch (trackingError) { /* the inquiry still went through */ }
-        location.href = form.getAttribute('data-thanks');
+        location.href = form.getAttribute('data-thanks') + (photoDropped ? '?photo=missing' : '');
       }).catch(function () {
         submitBtn.disabled = false;
         say('That did not send. Please try again, or call ' + form.getAttribute('data-phone') + '.', true);

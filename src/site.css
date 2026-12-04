@@ -230,6 +230,7 @@ a:hover { color: var(--sage-dark); }
 /* Thank you */
 .ty-hero { padding-top: 72px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 24px; }
 .ty-hero .lede { font-size: 20px; max-width: 600px; }
+.ty-hero .photo-missing { color: var(--frost); border-left: 3px solid var(--amber); padding-left: 16px; }
 .ty-foot .wrap { padding-top: 48px; padding-bottom: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
 .ty-foot .tel-big { font-family: var(--display); font-weight: 800; font-size: 56px; line-height: 0.9; white-space: nowrap; text-decoration: none; display: inline-block; padding: 6px 0; }
 .day { background: var(--concrete); color: var(--ink); }
