@@ -12,6 +12,11 @@ export default {
     if (type.includes('application/json')) {
       fields = await request.json();
     } else {
+      // Behave like the live form service on a plan without file uploads, so
+      // previews exercise the photo fallback the way production does today.
+      console.log('form-test refused a file upload');
+      return new Response('{"errors":[{"code":"FILE_UPLOADS_NOT_PERMITTED"}]}', { status: 422, headers });
+      // eslint-disable-next-line no-unreachable
       const fd = await request.formData();
       for (const [k, v] of fd.entries()) fields[k] = typeof v === 'string' ? v : `[file ${v.type} ${v.size} bytes]`;
     }
