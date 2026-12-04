@@ -450,7 +450,7 @@ function pageStart() {
 <h1 class="display d-xl">Start your<br>project.</h1>
 <p class="lede">Only your name and phone number are required. Kurt reads every request himself and replies within 24 hours.</p>
 </div>
-<form class="form" id="quote-form" action="${FORM_ACTION}" method="post" enctype="multipart/form-data" data-thanks="${ROUTES.thanks}" data-phone="${esc(c.contact.errorPhone || phone)}">
+<form class="form" id="quote-form" action="${FORM_ACTION}" method="post" enctype="multipart/form-data" data-thanks="${ROUTES.thanks}" data-photo-endpoint="/api/photo" data-phone="${esc(c.contact.errorPhone || phone)}">
 <div class="form-row">
 <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
 <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
