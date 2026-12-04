@@ -14,6 +14,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
+import { ADS, conversionJs } from './lib/ads.js';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const OUT = path.join(ROOT, 'dist');
@@ -83,7 +84,9 @@ function img(src, alt, { sizes = '100vw', eager = false, cls = '' } = {}) {
 }
 
 // ── shared chrome ─────────────────────────────────────────────────────────
-function head({ title, desc, route, noindex = false, ld = '' }) {
+const CONVERSION = `<script>${conversionJs}</script>`;
+
+function head({ title, desc, route, noindex = false, ld = '', conversion = false }) {
   const url = ORIGIN + route;
   return `<!doctype html>
 <html lang="en">
@@ -92,7 +95,8 @@ ${PREVIEW ? '' : `<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.sta
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 ${PREVIEW ? '' : `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4}"></script>`}
-${PREVIEW ? '' : `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4}');</script>`}
+${PREVIEW ? '' : `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4}');gtag('config','${ADS}');</script>`}
+${PREVIEW || !conversion ? '' : CONVERSION}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="canonical" href="${url}">`}
@@ -491,7 +495,7 @@ function pageThanks() {
   return head({
     title: `Thank You | ${siteName}`,
     desc: 'Your request reached the shop. Kurt replies within 24 hours.',
-    route: ROUTES.thanks, noindex: true,
+    route: ROUTES.thanks, noindex: true, conversion: true,
   }) + `<div class="night">` + header('thanks') + `<main id="main">
 <section class="wrap ty-hero">
 <div class="eyebrow sage">Request received</div>
