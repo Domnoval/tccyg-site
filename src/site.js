@@ -70,6 +70,16 @@
   // ── Thank you: say so if the photo did not come through ─────────────────
   var photoNote = document.querySelector('[data-photo-missing]');
   if (photoNote && /[?&]photo=missing\b/.test(location.search)) photoNote.hidden = false;
+  // The page head has already sent the Ads conversion for ?q=; drop it from the
+  // address so a bookmark or a shared link never carries it.
+  if (photoNote && /[?&]q=/.test(location.search) && window.history && history.replaceState) {
+    try {
+      var tyParams = new URLSearchParams(location.search);
+      tyParams.delete('q');
+      var rest = tyParams.toString();
+      history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+    } catch (urlError) { /* leave the address as it is */ }
+  }
 
   // ── Start: prefill what they asked about, then send the request ─────────
   var form = document.getElementById('quote-form');
@@ -195,12 +205,15 @@
       submitBtn.disabled = true;
       say('Sending…', false);
       attempt.then(function () {
+        // One id per accepted request. The thank-you page sends it to Google Ads
+        // as the transaction_id, so each quote counts as one conversion.
+        var txid = 'q-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
         // Signal accepted inquiries only. Never include customer-entered text.
         try {
           window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ event: 'quote_request_success', form_id: 'quote_request', product_type: data.type });
+          window.dataLayer.push({ event: 'quote_request_success', form_id: 'quote_request', product_type: data.type, transaction_id: txid });
         } catch (trackingError) { /* the inquiry still went through */ }
-        location.href = form.getAttribute('data-thanks') + (photoDropped ? '?photo=missing' : '');
+        location.href = form.getAttribute('data-thanks') + '?' + (photoDropped ? 'photo=missing&' : '') + 'q=' + txid;
       }).catch(function () {
         submitBtn.disabled = false;
         say('That did not send. Please try again, or call ' + form.getAttribute('data-phone') + '.', true);
